@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Редагування відгуку</title>
+</head>
+<body>
+
+<h1>Редагувати відгук</h1>
+
+<form method="POST">
+    <p>Ім'я:</p>
+    <input name="name" value="{{ item.name }}" required>
+
+    <p>Відгук:</p>
+    <textarea name="message" required>{{ item.message }}</textarea>
+
+    <br><br>
+    <button type="submit">Зберегти зміни</button>
+</form>
+
+<a href="/admin">Назад до адмін-панелі</a>
+
+</body>
+</html>

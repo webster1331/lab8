@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Демонстрація API</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background: #2878d0;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .item {
+            background: #eeeeee;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        #message {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Демонстрація роботи API</h1>
+
+        <div id="message"></div>
+
+        <h2>Додати товар</h2>
+
+        <form id="addForm">
+            <input id="name" type="text" placeholder="Назва товару" required>
+            <input id="price" type="number" placeholder="Ціна" min="1" required>
+            <button type="submit">Додати</button>
+        </form>
+
+        <h2>Список товарів</h2>
+        <div id="dataList">Завантаження...</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/api-demo.js') }}"></script>
+</body>
+</html>
+

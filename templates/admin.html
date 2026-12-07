@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін-панель</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f3f6;
+            padding: 30px;
+        }
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px;
+        }
+        button {
+            padding: 8px 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        a { color: red; }
+    </style>
+</head>
+<body>
+
+<h1>Адмін-панель магазину</h1>
+
+<div class="section">
+    <h2>Відгуки</h2>
+
+    {% for item in feedback %}
+        <p>
+            <b>{{ item.name }}</b>: {{ item.message }}
+            <a href="/edit_feedback/{{ item.id }}">Редагувати</a> |
+            <a href="/delete_feedback/{{ item.id }}">Видалити</a>
+        </p>
+    {% else %}
+        <p>Відгуків поки немає.</p>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h2>Додати товар</h2>
+
+    <form action="/add_product" method="POST">
+        <input name="name" placeholder="Назва товару" required>
+        <input name="price" type="number" step="0.01" placeholder="Ціна" required>
+        <button type="submit">Додати</button>
+    </form>
+
+    <h3>Список товарів</h3>
+
+    {% for product in products %}
+        <p>
+            {{ product.name }} — {{ product.price }} грн
+            <a href="/delete_product/{{ product.id }}">Видалити</a>
+        </p>
+    {% endfor %}
+</div>
+
+<div class="section">
+    <h2>Замовлення</h2>
+
+    {% for order in orders %}
+        <p>
+            Замовлення №{{ order.id }} |
+            Клієнт: {{ order.customer }} |
+            Статус: {{ order.status }}
+        </p>
+
+        <form action="/update_order/{{ order.id }}" method="POST">
+            <select name="status">
+                <option>Нове</option>
+                <option>В обробці</option>
+                <option>Відправлено</option>
+                <option>Виконано</option>
+            </select>
+            <button type="submit">Змінити статус</button>
+        </form>
+    {% else %}
+        <p>Замовлень поки немає.</p>
+    {% endfor %}
+</div>
+
+<a href="/">Повернутися до магазину</a>
+
+</body>
+</html>

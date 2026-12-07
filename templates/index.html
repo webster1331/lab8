@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Магазин електроніки</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f3f6;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 220px;
+            box-shadow: 0 2px 8px #ccc;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: 0;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input {
+            padding: 9px;
+            margin: 5px 0;
+            width: 90%;
+        }
+
+        a {
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Магазин електроніки</h1>
+
+<h2>Наші товари</h2>
+
+<div class="products">
+
+    {% for product in products %}
+    <div class="product">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Ціна: {{ product.price }} грн</p>
+
+        <form action="/order/{{ product.id }}" method="POST">
+            <input name="customer" placeholder="Ваше ім'я" required>
+            <button type="submit">Замовити</button>
+        </form>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<h2>Залишити відгук</h2>
+
+<form action="/feedback" method="POST">
+    <input name="name" placeholder="Ваше ім'я" required>
+    <br>
+    <input name="message" placeholder="Ваш відгук" required>
+    <br>
+    <button type="submit">Надіслати</button>
+</form>
+
+<h2>Відгуки покупців</h2>
+
+{% for item in feedback %}
+    <p><b>{{ item.name }}</b>: {{ item.message }}</p>
+{% endfor %}
+
+<p><a href="/admin">Адмін-панель</a></p>
+
+</body>
+</html>
