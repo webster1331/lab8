@@ -3,10 +3,12 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Магазин електроніки</title>
+
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background: #f1f3f6;
             margin: 0;
             padding: 30px;
@@ -15,6 +17,27 @@
         h1 {
             text-align: center;
             color: #222;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 30px;
+        }
+
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0 30px;
+        }
+
+        .search-form input,
+        .search-form select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
         }
 
         .products {
@@ -32,13 +55,21 @@
             box-shadow: 0 2px 8px #ccc;
         }
 
+        .product h3 {
+            color: #222;
+        }
+
         button {
             background: #2563eb;
             color: white;
             border: 0;
-            padding: 10px;
+            padding: 10px 15px;
             border-radius: 6px;
             cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
         }
 
         input {
@@ -50,6 +81,19 @@
         a {
             color: #2563eb;
         }
+
+        .no-products {
+            text-align: center;
+            color: #777;
+            width: 100%;
+        }
+
+        .feedback {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
     </style>
 </head>
 
@@ -58,6 +102,35 @@
 <h1>Магазин електроніки</h1>
 
 <h2>Наші товари</h2>
+
+<!-- Пошук та сортування -->
+
+<form class="search-form" method="GET" action="/">
+    <input
+        type="text"
+        name="search"
+        placeholder="Пошук товару..."
+        value="{{ search }}"
+    >
+
+    <select name="sort">
+        <option value="" {% if sort == '' %}selected{% endif %}>
+            За замовчуванням
+        </option>
+
+        <option value="cheap" {% if sort == 'cheap' %}selected{% endif %}>
+            Спочатку дешевші
+        </option>
+
+        <option value="expensive" {% if sort == 'expensive' %}selected{% endif %}>
+            Спочатку дорожчі
+        </option>
+    </select>
+
+    <button type="submit">Знайти</button>
+</form>
+
+<!-- Список товарів -->
 
 <div class="products">
 
@@ -74,24 +147,34 @@
         </form>
 
     </div>
+    {% else %}
+        <p class="no-products">Товарів не знайдено.</p>
     {% endfor %}
 
 </div>
+
+<!-- Відгуки -->
 
 <h2>Залишити відгук</h2>
 
 <form action="/feedback" method="POST">
     <input name="name" placeholder="Ваше ім'я" required>
     <br>
+
     <input name="message" placeholder="Ваш відгук" required>
     <br>
+
     <button type="submit">Надіслати</button>
 </form>
 
 <h2>Відгуки покупців</h2>
 
 {% for item in feedback %}
-    <p><b>{{ item.name }}</b>: {{ item.message }}</p>
+    <div class="feedback">
+        <b>{{ item.name }}</b>: {{ item.message }}
+    </div>
+{% else %}
+    <p>Відгуків поки немає.</p>
 {% endfor %}
 
 <p><a href="/admin">Адмін-панель</a></p>
